@@ -25,7 +25,7 @@ services:
     build:
       context: ./web
       dockerfile: Dockerfile
-    image: romaind13122/php-film:latest
+    image: romain13122/php-film:latest
     container_name: cinema_web_container
     restart: always
     ports:

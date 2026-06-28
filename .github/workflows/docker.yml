@@ -26,10 +26,10 @@ jobs:
           file: ./web/Dockerfile
           push: true
           tags: |
-            romaind13122/php-film:latest
-            romaind13122/php-film:${{ github.sha }}
+            romain13122/php-film:latest
+            romain13122/php-film:${{ github.sha }}
 
       - name: Résumé du déploiement
         run: |
-          echo "Image publiée : romaind13122/php-film:latest"
-          echo "Tag commit    : romaind13122/php-film:${{ github.sha }}"
+          echo "Image publiée : romain13122/php-film:latest"
+          echo "Tag commit    : romain13122/php-film:${{ github.sha }}"

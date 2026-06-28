@@ -4,8 +4,8 @@ J’ai mis en conteneur mon projet de fin de module en PHP (Architecture MVC / P
 
 ## Liens
 - **Dépôt GitHub :** https://github.com/RomainD13122/PHP
-- **Registry Docker Hub :** https://hub.docker.com/r/romaind13122/php-film
-
+- **Dépôt GitHub :** https://github.com/RomainD13122/Docker_Bonus.git
+- **Registry Docker Hub :** https://hub.docker.com/r/romain13122/php-film
 ## Architecture & Ports
 Le projet est séparé en deux conteneurs , pas plus compliqué que ça :
 - **cinema_web_container** (Apache / PHP 8.2) → disponible en local sur `8080`

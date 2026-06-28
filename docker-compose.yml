@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  cinema_db:
+    image: mysql:8.0
+    container_name: cinema_db_container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root_cinema_pass}
+      MYSQL_DATABASE: ${DB_NAME:-phphilm_db}
+      MYSQL_USER: ${DB_USER:-cinema_user}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cinema_pass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  cinema_web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+    image: romaind13122/php-film:latest
+    container_name: cinema_web_container
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      - DB_HOST=cinema_db
+      - DB_NAME=${DB_NAME:-phphilm_db}
+      - DB_USER=${DB_USER:-cinema_user}
+      - DB_PASSWORD=${DB_PASSWORD:-cinema_pass}
+    depends_on:
+      cinema_db:
+        condition: service_healthy
+
+volumes:
+  db_data:
